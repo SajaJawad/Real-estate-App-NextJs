@@ -1,9 +1,11 @@
+import FeaturedProperties from "./_components/FeaturedProperties";
 import Hero from "./_components/Hero";
 
 export default function Home() {
   return (
-    <h1>
+    <div className="">
       <Hero />
-    </h1>
+      <FeaturedProperties />
+    </div>
   );
 }
