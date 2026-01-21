@@ -7,6 +7,7 @@ import { PropertyFilters as Filters } from "../types";
 import { api } from "@/convex/_generated/api";
 import { useState } from "react";
 import PropertyCard from "../_components/PropertyCard";
+import PropertyFilters from "../_components/PropertyFilters";
 
 function page() {
   const [filters, setFilters] = useState<Filters>({});
@@ -23,6 +24,8 @@ function page() {
           </Button>
         </Link>
       </div>
+
+      <PropertyFilters filters={filters} onFiltersChange={setFilters} />
 
       {properties === undefined ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

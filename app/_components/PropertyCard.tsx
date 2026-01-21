@@ -1,6 +1,7 @@
+"use client";
 import Link from "next/link";
 import { Property } from "../types";
-import Image from "next/image";
+import { useState } from "react";
 import { Bath, Bed, MapPin, Square } from "lucide-react";
 
 interface PropertyCardProps {
@@ -8,6 +9,10 @@ interface PropertyCardProps {
 }
 
 function PropertyCard({ property }: PropertyCardProps) {
+  const [imageSrc, setImageSrc] = useState(
+    property?.images[0] || "https://placehold.co/600x400",
+  );
+
   const getStatusColor = (status: string) => {
     switch (status) {
       case "for-sale":
@@ -43,11 +48,11 @@ function PropertyCard({ property }: PropertyCardProps) {
         {/* Image */}
         <div className="relative h-48 w-full">
           {property.images && property.images.length > 0 ? (
-            <Image
-              fill
-              className="object-cover"
+            <img
+              className="object-cover w-full h-full"
               alt="image"
-              src={property?.images[0]}
+              src={imageSrc}
+              onError={() => setImageSrc("https://placehold.co/600x400")}
             />
           ) : (
             <div className="h-full w-full bg-gray-200 flex items-center justify-center">

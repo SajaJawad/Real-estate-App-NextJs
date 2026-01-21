@@ -16,8 +16,8 @@ const sampleData = [
     propertyType: "house",
     status: "for-sale",
     images: [
-      "https://res.cloudinary.com/demo/image/upload/v1/house1.jpg",
-      "https://res.cloudinary.com/demo/image/upload/v1/house1_interior.jpg",
+      "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1576941089067-2de3c901e126?auto=format&fit=crop&w=800&q=80",
     ],
     featured: true,
   },
@@ -36,8 +36,8 @@ const sampleData = [
     propertyType: "apartment",
     status: "for-rent",
     images: [
-      "https://res.cloudinary.com/demo/image/upload/v1/apartment1.jpg",
-      "https://res.cloudinary.com/demo/image/upload/v1/apartment1_view.jpg",
+      "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=800&q=80",
     ],
     featured: false,
   },
@@ -54,7 +54,9 @@ const sampleData = [
     zipCode: "33139",
     propertyType: "condo",
     status: "sold",
-    images: ["https://res.cloudinary.com/demo/image/upload/v1/condo1.jpg"],
+    images: [
+      "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80",
+    ],
     featured: false,
   },
   {
@@ -70,7 +72,9 @@ const sampleData = [
     zipCode: "73301",
     propertyType: "townhouse",
     status: "for-sale",
-    images: ["https://res.cloudinary.com/demo/image/upload/v1/townhouse1.jpg"],
+    images: [
+      "https://images.unsplash.com/photo-1544984243-ec57ea16fe25?auto=format&fit=crop&w=800&q=80",
+    ],
     featured: true,
   },
   {
@@ -86,16 +90,39 @@ const sampleData = [
     zipCode: "02115",
     propertyType: "apartment",
     status: "rented",
-    images: ["https://res.cloudinary.com/demo/image/upload/v1/apartment2.jpg"],
+    images: [
+      "https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=800&q=80",
+    ],
     featured: false,
   },
 ];
 
 export const seedProperties = mutation({
   handler: async (ctx) => {
-    for (const property of sampleData) {
-      await ctx.db.insert("properties", property);
+    // Clear existing properties
+    const existingProperties = await ctx.db.query("properties").collect();
+    for (const property of existingProperties) {
+      await ctx.db.delete(property._id);
     }
-    return "Properties seeded successfully!";
+
+    // Insert new properties
+    for (const property of sampleData) {
+      await ctx.db.insert("properties", {
+        ...property,
+        propertyType: property.propertyType as
+          | "house"
+          | "apartment"
+          | "condo"
+          | "townhouse",
+        status: property.status as
+          | "for-sale"
+          | "for-rent"
+          | "sold"
+          | "rented"
+          | "for sale"
+          | "for rent",
+      });
+    }
+    return "Properties re-seeded successfully!";
   },
 });
